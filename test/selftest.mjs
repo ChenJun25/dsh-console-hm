@@ -316,7 +316,8 @@ for (const p of ['/api/dsh-console/state', '/api/dsh-console/newcode',
 ok(hostSrc.includes("'connection'") && hostSrc.includes("'sessionController'"), 'inject 了 connection + sessionController')
 
 ok(hostSrc.includes('allowShift: config.allowShiftPort === true'), '默认锁死 8899（allowShift 需显式打开）')
-ok(hostSrc.includes('Number(config.port) || 8899'), '默认端口 8899')
+ok(/const pickLocalPort = \(v\) => \{[\s\S]{0,200}?8899/.test(hostSrc), '默认端口 8899（未配/非法才回落）')
+ok(!/Number\(config\.port\) \|\| 8899/.test(hostSrc.replace(/\/\*[\s\S]*?\*\//g, '')), 'port:0 不再被 || 吃掉落回 8899（自测不许抢生产端口）')
 
 ok(/ctx\.get\('connection'\)/.test(hostSrc), "用 ctx.get('connection') 取服务")
 ok(/ctx\.get\('sessionController'\)/.test(hostSrc), "用 ctx.get('sessionController') 取服务")
