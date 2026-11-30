@@ -224,9 +224,9 @@ ok(src.includes('const STATE_ROUTE = "/api/dsh-console/state".slice(1)'),
     routes[m[1]] = m[3] ? m[2].slice(1) : m[2]
   }
 
-  const hostPaths = ['/api/dsh-console/state', '/api/dsh-console/newcode', '/api/dsh-console/fwcheck', '/api/dsh-console/cmd']
+  const hostPaths = ['/api/dsh-console/state', '/api/dsh-console/newcode', '/api/dsh-console/fwcheck', '/api/dsh-console/addr', '/api/dsh-console/cmd']
   const got = Object.values(routes)
-  ok(got.length === 4, '面板解析 4 条路由常量（state/newcode/fwcheck/cmd；sessions 那条已删）: ' + got.length)
+  ok(got.length === 5, '面板解析 5 条路由常量（state/newcode/fwcheck/addr/cmd；sessions 那条已删）: ' + got.length)
   for (const p of hostPaths) {
 
     ok(got.includes(p.slice(1)),
