@@ -205,7 +205,7 @@ ok(src.includes('require("react/jsx-runtime")'), '用了宿主的 jsx-runtime（
 ok(src.includes('exports.apply = apply;'), '导出 apply（cordis 插件式，不是 activate）')
 ok(src.includes('exports.inject = inject;'), '导出 inject')
 ok(src.trim().endsWith('});'), 'return module.exports 收尾')
-ok(src.includes('const inject = ["slots", "locale"]'), '声明 inject = slots + locale')
+ok(src.includes('const inject = ["slots", "locale", "uiWorkspace", "remote"]'), '声明 inject = slots + locale + uiWorkspace + remote')
 ok(/slots\.inject\("settings\.section"/.test(src), '注册了设置页分区')
 ok(/id:\s*"dsh-console",\s*\n\s*order:\s*35/.test(src), '设置页 order=35（避开 harness-remote 的 30）')
 ok(src.includes('plugins.bundle.config'), '注册了插件页配置区')
