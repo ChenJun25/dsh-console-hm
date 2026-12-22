@@ -262,6 +262,8 @@ ok(src.includes('"phone.on": "手机 · 刚刚活跃"') && src.includes('"phone.
 ok(codeOnly.includes('phoneOnline') && codeOnly.includes('function StatusChip'),
    '手机灯吃 panelData 的 phoneOnline，两盏灯共用 StatusChip 组件')
 ok(!src.includes('"hero.status": "服务正常"'), '旧文案「服务正常」已清（它只反映 DSH，跟手机无关，用户看不懂）')
+ok(src.includes('"hero.computerId": "本机电脑ID: {id}"'), '标题下的电脑ID 文案存在（云端同格式）')
+ok(!codeOnly.includes('? (healthy ? t("hero.status") : t("server.bad"'), '标题下不再显示 DSH 正常，改为本机电脑ID')
 
 ok(!codeOnly.includes('function MiniCard'), '三张小卡组件已删（用户嫌是废话）')
 ok(!codeOnly.includes('repeat(3, minmax(0, 1fr))'), '三卡横排 grid 已删')
