@@ -277,8 +277,7 @@ ok(codeOnly.includes('sidebar.footer.action'), '侧栏入口注册回来了（si
 
 ok(codeOnly.includes('"sidebar.label": "DSH控制台"'), '侧栏标签文案改成「DSH控制台」（#9）')
 ok(!codeOnly.includes('"sidebar.label": "局域网连接"'), '旧的「局域网连接」侧栏文案已清（#9）')
-ok(codeOnly.includes('pluginNavigation') && codeOnly.includes('listBundles'),
-   '跳转走 pluginNavigation.openBundle + listBundles 确认（学 wechat-remote）')
+ok(codeOnly.includes('onOpen: () => { setPanelOpen(true); }'), '侧栏入口直接打开本地面板')
 ok(codeOnly.includes('boxShadow') && codeOnly.includes('sidebar.tip.on'), '绿点带光晕 + 悬停提示文案')
 ok(!codeOnly.includes('sidebar.fallback') && !codeOnly.includes('sidebar.opening'),
    '旧版跳转失败文案没有回来')
